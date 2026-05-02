@@ -1,0 +1,27 @@
+[DOC-004] Weekly Site Meeting – Week 13 (Structural Steel Erection)
+
+
+Date: Monday, 26 May 2025  |  09:00–10:30
+Location: Site Office – Greenfield Manufacturing Facility
+Chair: Marcus Webb, Civil Engineering Manager
+Attendees: Marcus Webb (PM), Ray Sato (Structural), Dana Ortiz (Civil), Priya Nair (MEP), Steel Erection Supervisor T. Wallis (Apex Steel Erectors)
+
+1. Progress Summary
+T09 – Concrete Foundation Pouring: COMPLETE 16 May. 28-day cube strength samples dispatched to lab; early 7-day results show 38.2 MPa (design: 35 MPa). Accepted.
+T10 – Structural Steel Erection: 30 % complete. Columns A-row and B-row erected and plumbed. Primary beam connections at eaves level in progress. T. Wallis flagged that the steel supply from XYZ Steel Solutions Ltd is running 3 days late — a consignment of 14 primary roof beams (Ref: PO-2025-087) was delayed at the fabrication shop due to a CNC cutting machine breakdown. Revised delivery: 29 May.
+T11 – Roof Decking & Waterproofing: On hold pending T10. Scheduled start 09 June.
+
+2. Supplier Delay — XYZ Steel Solutions Ltd
+Marcus Webb confirmed receipt of XYZ Steel's delay notification email (dated 23 May). The 3-day slip is absorb-able within the 5-day float on T10 providing no further delays occur. A formal delay notice has been sent to XYZ requesting written commitment on the 29 May delivery date. See supplier correspondence file EMAIL-003.
+
+3. Actions
+Marcus Webb: Confirm XYZ Steel delivery date in writing by 28 May. OWNER: M. Webb | DUE: 28 May
+T. Wallis: Pre-stage crane and rigging for 14 beams upon delivery. OWNER: T. Wallis | DUE: 29 May
+Ray Sato: Check bolt connection torque on erected columns — two non-conformances noted. OWNER: R. Sato | DUE: 27 May
+
+4. Next Meeting
+Monday 02 June 2025, 09:00, Site Office.
+
+
+
+WEEKLY MEETING MINUTES

@@ -1,0 +1,21 @@
+task_id,task_name,duration_days,depends_on,assigned_team
+T01,Site Survey & Geotechnical Investigation,10,,Survey & Geotech
+T02,Environmental Impact Assessment,12,,Environmental
+T03,Architectural & Structural Design,20,T01,Design
+T04,Permitting & Regulatory Approvals,15,T02 T03,Project Management
+T05,Site Clearing & Grubbing,5,T01,Civil & Earthworks
+T06,Bulk Earthworks & Grading,8,T05,Civil & Earthworks
+T07,Underground Utilities Installation,10,T06,MEP
+T08,Foundation Excavation & Forming,7,T06 T04,Civil & Earthworks
+T09,Concrete Foundation Pouring,6,T08,Structural
+T10,Structural Steel Erection,14,T09,Structural
+T11,Roof Decking & Waterproofing,8,T10,Structural
+T12,Exterior Wall Cladding,10,T10,Architectural
+T13,Electrical Rough-In,12,T07 T10,MEP
+T14,Mechanical & HVAC Rough-In,10,T07 T10,MEP
+T15,Interior Concrete Slab & Flooring,7,T09 T07,Civil & Earthworks
+T16,Interior Partitions & Insulation,9,T15 T12,Architectural
+T17,Electrical Fit-Out & Fixtures,8,T13 T16,MEP
+T18,Mechanical Fit-Out & Commissioning,7,T14 T16,MEP
+T19,Site Paving Roads & Parking,6,T07 T11,Civil & Earthworks
+T20,Final Inspection Punch-List & Handover,5,T17 T18 T19,Project Management

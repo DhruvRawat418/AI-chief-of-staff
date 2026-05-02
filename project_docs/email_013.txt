@@ -1,0 +1,29 @@
+[DOC-013] Supplier Email – Steel Delivery Delay Acknowledgement (T10)
+
+
+TO: sales@xyzsteelsolutions.co.uk — XYZ Steel Solutions Ltd, Sales & Contracts
+FROM: m.webb@greenfieldmfg-project.com — Marcus Webb, Civil Engineering Manager
+DATE: 24 May 2025
+SUBJECT: RE: Delay Notification — PO-2025-087 – Primary Roof Beams – Project GF-2025
+REF: PO-2025-087
+
+Dear XYZ Steel Contracts Team,
+
+We acknowledge receipt of your notification email dated 23 May 2025 advising that the consignment of 14 primary roof beams (UB 533x210x82, hot-dip galvanised, reference PO-2025-087) will be delayed by 3 working days due to a CNC cutting machine breakdown at your Rotherham fabrication facility.
+
+We note your revised delivery commitment of Thursday 29 May 2025, with departure from Rotherham no later than 06:00 to achieve site arrival by 09:00. We confirm that we can accommodate this revised date within the current programme without critical path impact, provided no further delay occurs.
+
+We must however place on record the following:
+This is the second schedule communication change on PO-2025-087 (original delivery was 19 May, revised to 26 May on 12 May, now revised again to 29 May). Any further slippage will constitute a material breach under Clause 14.2 of our Sub-Contract Agreement and will trigger the liquidated damages provision of £850/day.
+Your delivery driver must contact site foreman J. Guzman (+44 7911 223344) 30 minutes before arrival to coordinate crane availability.
+All 14 beams must arrive with CARES-certified mill certificates and third-party inspection report (Ref: INSP-XYZ-0087) as required under the contract quality plan.
+
+Please confirm in writing by end of business 27 May that the delivery remains on track, including the name of the haulier and vehicle registration.
+
+Regards,
+Marcus Webb | Civil Engineering Manager
+Greenfield Manufacturing Facility Project | m.webb@greenfieldmfg-project.com | +44 7823 441122
+
+
+
+SUPPLIER EMAIL

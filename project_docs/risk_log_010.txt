@@ -1,0 +1,40 @@
+[DOC-010] Risk Register Update – RR-005 (Week 19, 07 July 2025)
+
+
+Project: Greenfield Manufacturing Facility
+Compiled by: Marcus Webb, Civil Engineering Manager
+Status as of: 07 July 2025
+
+Approaching Project Completion — Final Risk Review
+With T17, T18, and T19 in active progress, the project is targeting handover on 28 July 2025. This update captures the final open risks and closeout status.
+
+RISK-006  |  HV duct route change — CLOSED
+DCI-007 implemented without incident. Re-routed HV duct installed and tested 18 June. No clash with storm drain.
+
+RISK-009  |  MEP ceiling void — CLOSED
+Structural check confirmed beam soffit lowering acceptable (deflection within L/360 limit). Cable tray and ductwork installed with 72 mm clearance — compliant.
+
+New Risks — Final Phase
+RISK-010  |  Voltex cable drum delivery (T13 completion)
+Description: 480 m XLPE cable delivery rescheduled from 03 July to 07 July due to logistics partner industrial action
+Likelihood: Realised  |  Impact: Low (2/5)
+Mitigation: Delivery confirmed 07 July 08:30. Cable pulling team on standby. T13 completion expected 10 July — within float.
+Status: CLOSED
+
+RISK-011  |  Punch-list volume at handover (T20)
+Description: Client's representative has signalled expectation of zero Category A defects at practical completion. Current snag list (pre-inspection) has 7 items, 3 of which are Category A
+Likelihood: Medium (3/5)
+Impact: High (4/5)  |  Risk Score: 12/25
+Owner: Marcus Webb
+Mitigation: Dedicated 3-person snagging team deployed from 14 July. T20 not started until all Cat A items resolved.
+Status: OPEN — MONITORED
+
+Summary
+Total Open Risks: 1 (RISK-011)
+Closed This Period: RISK-006, RISK-009, RISK-010
+Project Risk Trend: IMPROVING — register closing out
+Final Review: 28 July 2025 (Handover)
+
+
+
+SUPPLIER EMAIL

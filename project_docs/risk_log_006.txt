@@ -1,0 +1,46 @@
+[DOC-006] Risk Register Update – RR-001 (Week 3, 17 March 2025)
+
+
+Project: Greenfield Manufacturing Facility
+Compiled by: Marcus Webb, Civil Engineering Manager
+Status as of: 17 March 2025
+
+New Risks Identified This Week
+RISK-001  |  Geotech report delay
+Description: Borehole D-D delayed 1 day; geotech report may slip from 18 Mar to 21 Mar
+Likelihood: Medium (3/5)
+Impact: High (4/5) — gates T03 start
+Risk Score: 12 / 25
+Owner: Helen Chu
+Mitigation: Accelerate sample lab processing; request preliminary verbal findings by 18 Mar
+Status: OPEN
+
+RISK-002  |  EIA approval timeline
+Description: Local authority EIA acknowledgement not yet received; statutory 21-day review clock not started
+Likelihood: Medium (3/5)
+Impact: High (4/5) — affects T04 (Permitting) and all downstream tasks
+Risk Score: 12 / 25
+Owner: Adrian Fox
+Mitigation: Submit formal follow-up letter; arrange pre-application meeting with planning officer
+Status: OPEN
+
+RISK-003  |  Key design personnel availability
+Description: Lead structural engineer on T03 is shared resource with another project (River Crossing Bridge)
+Likelihood: Low (2/5)
+Impact: High (4/5)
+Risk Score: 8 / 25
+Owner: Linda Park
+Mitigation: Confirm dedicated resource allocation with design firm; include penalty clause in sub-contract
+Status: OPEN
+
+Closed Risks
+None. Register opened this week.
+
+Summary
+Total Open Risks: 3
+High: 0  |  Medium: 2  |  Low: 1
+Next Review: 24 March 2025
+
+
+
+RISK REGISTER UPDATE

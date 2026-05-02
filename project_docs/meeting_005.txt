@@ -1,0 +1,29 @@
+[DOC-005] Weekly Site Meeting – Week 18 (MEP Rough-In & Fit-Out)
+
+
+Date: Monday, 30 June 2025  |  09:00–11:15
+Location: Site Office – Greenfield Manufacturing Facility
+Chair: Marcus Webb, Civil Engineering Manager
+Attendees: Marcus Webb (PM), Priya Nair (MEP), Dana Ortiz (Civil), Linda Park (Design), T. Wallis (Apex), H&S Officer B. Santos
+
+1. Progress Summary
+T11 – Roof Decking & Waterproofing: COMPLETE 23 June. Standing seam metal deck installed; flood test passed. Sign-off issued by structural engineer.
+T12 – Exterior Wall Cladding: 80 % complete. North and east elevations done. West elevation held up by access scaffold repositioning — 2-day delay, no critical path impact.
+T13 – Electrical Rough-In: 60 % complete. Main distribution boards installed. HV cable pulling from transformer pad to MDB in progress. Priya Nair flagged that Voltex Electrical Supply Co. has confirmed delivery of the remaining cable drum (480 m, 4C-120mm² XLPE) for 03 July.
+T14 – Mechanical & HVAC Rough-In: 45 % complete. AHU structural supports welded. Ductwork runs in grid A-B space 70 % installed.
+T15 – Interior Concrete Slab & Flooring: COMPLETE 18 June. Polished concrete to 800-grit finish; shrinkage crack monitoring initiated.
+
+2. Health & Safety Update
+B. Santos reported one near-miss incident (07 June — unsecured scaffold board on Level 2). Toolbox talk delivered. RIDDOR not applicable. Incident report HS-2025-14 filed.
+
+3. Actions
+Priya Nair: Confirm Voltex cable delivery and complete HV cable installation by 07 July. OWNER: P. Nair | DUE: 07 Jul
+Dana Ortiz: Begin T19 (Site Paving) mobilisation — start scheduled 07 July. OWNER: D. Ortiz | DUE: 07 Jul
+Linda Park: Issue final as-built drawings for T11 and T15. OWNER: L. Park | DUE: 04 Jul
+
+4. Next Meeting
+Monday 07 July 2025, 09:00, Site Office.
+
+
+
+RISK REGISTER UPDATE

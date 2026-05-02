@@ -1,0 +1,28 @@
+[DOC-011] Supplier Email – Concrete Mix Design Approval (T09)
+
+
+TO: contracts@readymixpro.co.uk — ReadymixPro Ltd, Contracts Team
+FROM: m.webb@greenfieldmfg-project.com — Marcus Webb, Civil Engineering Manager
+DATE: 22 April 2025
+SUBJECT: RE: Concrete Mix Design Approval – Project GF-2025 – Foundation Pours (T09)
+REF: PO-2025-064 / MDS-GF-003
+
+Dear Contracts Team,
+
+Thank you for submitting the revised mix design specification (MDS-GF-003 Rev 2, dated 18 April) for the C35/45 structural concrete required for our foundation pours under Task T09. Our structural engineer, Ray Sato, has reviewed the submission and I am pleased to confirm conditional approval subject to the following:
+Water/cement ratio must not exceed 0.45 (confirm in delivery docket for each load).
+Admixture dosage: Sika ViscoCrete-20HE limited to 0.8 % by cement weight. No substitution without 48-hour written notice.
+Minimum slump on delivery: 120 mm ± 20 mm. Loads outside tolerance will be rejected at point of discharge.
+All delivery tickets must reference Project GF-2025 and batch plant ID. Traceability is a contractual requirement.
+
+Please note that our first pour date is 25 April 2025, commencing at 07:00. We anticipate approximately 85 m³ for the central pad and perimeter strip. Please arrange a minimum of 6 loads staggered at 30-minute intervals. Your plant manager should coordinate with our site foreman, Jorge Guzman (+44 7911 223344), on pour day.
+
+Kindly return a countersigned copy of MDS-GF-003 Rev 2 by 24 April to confirm your acceptance of these conditions.
+
+Regards,
+Marcus Webb | Civil Engineering Manager
+Greenfield Manufacturing Facility Project | m.webb@greenfieldmfg-project.com | +44 7823 441122
+
+
+
+SUPPLIER EMAIL

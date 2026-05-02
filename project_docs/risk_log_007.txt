@@ -1,0 +1,34 @@
+[DOC-007] Risk Register Update – RR-002 (Week 6, 07 April 2025)
+
+
+Project: Greenfield Manufacturing Facility
+Compiled by: Marcus Webb, Civil Engineering Manager
+Status as of: 07 April 2025
+
+Risk Status Changes
+RISK-001  |  Geotech report delay — CLOSED
+Geotech report issued 21 March (3-day slip absorbed in T01 float). No downstream impact. Risk closed.
+
+RISK-002  |  EIA approval timeline — ESCALATED to HIGH
+Local authority has requested a supplementary noise report (NR-Supplement-01) within 14 days. This moves T04 (Permitting) approval from 25 April to 09 May — a 14-day slip directly on the critical path. Client notified under Clause 8.3.
+Updated Likelihood: High (4/5)
+Updated Impact: High (4/5) — Risk Score: 16/25
+Mitigation Update: Acoustic consultant instructed for expedited supplementary report by 14 April. Exploring partial permits for earthworks under Class Permitted Development
+
+New Risks This Week
+RISK-004  |  T03 design programme slip
+Description: T03 (Architectural & Structural Design) slipped 7 days. MEP coordination gap identified in ceiling void clearances
+Likelihood: High (4/5)
+Impact: High (4/5)  |  Risk Score: 16/25
+Owner: Linda Park
+Mitigation: Issue revised IFC package by 09 April; hold design coordination workshop 08 April
+Status: OPEN — CRITICAL
+
+Summary
+Total Open Risks: 4
+Critical (Score 15+): RISK-002, RISK-004
+Next Review: 14 April 2025
+
+
+
+RISK REGISTER UPDATE

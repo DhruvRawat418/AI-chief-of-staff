@@ -1,0 +1,27 @@
+[DOC-002] Weekly Site Meeting – Week 5 (Design & Permitting)
+
+
+Date: Monday, 31 March 2025  |  09:00–10:45
+Location: Site Office – Greenfield Manufacturing Facility
+Chair: Marcus Webb, Civil Engineering Manager
+Attendees: Marcus Webb (PM), Dana Ortiz (Civil), Ray Sato (Structural), Priya Nair (MEP), Helen Chu (Survey), Linda Park (Design)
+
+1. Progress Summary
+T01 – Site Survey & Geotechnical Investigation: COMPLETE. Final report issued 27 March. Copy filed in ProjectDocs/Geotech/.
+T03 – Architectural & Structural Design: 55 % complete. Structural framing drawings at IFC (Issued for Comment) stage. Linda Park advised one additional week needed for MEP coordination drawings. This pushes T03 completion from 2 April to 9 April — a 7-day slip.
+T05 – Site Clearing & Grubbing: Mobilisation equipment delivered to site. Awaiting T01 sign-off (received) and T04 permit to proceed. Start date held at 10 April.
+
+2. Critical Path Alert
+T03 slip of 7 days will cascade to T04 (Permitting), which in turn gates T08 (Foundation Excavation). Marcus Webb escalated to the client's representative, Mr. K. Reeves, today by phone. Recovery plan to be tabled by Linda Park by 03 April.
+
+3. Actions
+Linda Park: Submit recovery programme for T03. OWNER: L. Park | DUE: 03 Apr
+Marcus Webb: Formal notification of design delay to client per Clause 8.3. OWNER: M. Webb | DUE: 01 Apr
+Priya Nair: Confirm MEP design inputs to Linda Park. OWNER: P. Nair | DUE: 01 Apr
+
+4. Next Meeting
+Monday 07 April 2025, 09:00, Site Office.
+
+
+
+WEEKLY MEETING MINUTES

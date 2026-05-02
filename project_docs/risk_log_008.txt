@@ -1,0 +1,39 @@
+[DOC-008] Risk Register Update – RR-003 (Week 10, 05 May 2025)
+
+
+Project: Greenfield Manufacturing Facility
+Compiled by: Marcus Webb, Civil Engineering Manager
+Status as of: 05 May 2025
+
+Risk Status Changes
+RISK-002  |  EIA approval — CLOSED
+Full planning and environmental permit issued 29 April. Supplementary noise report accepted. T04 now complete; T08 cleared to proceed.
+
+RISK-004  |  T03 design slip — CLOSED
+Revised IFC issued 10 April. Design coordination workshop resolved ceiling void conflict. Accepted by structural and MEP teams.
+
+New Risks This Week
+RISK-005  |  Subsoil contamination in north-west corner
+Description: During T06 bulk earthworks, unexpected hydrocarbon staining discovered at 0.9 m depth in NW quadrant (approx. 80 m²)
+Likelihood: Confirmed (5/5)
+Impact: High (4/5)  |  Risk Score: 20/25
+Owner: Dana Ortiz / Adrian Fox
+Mitigation: Contaminated material stockpiled under containment bund. Licensed contractor Enviroserv Ltd instructed for soil sampling and disposal (Est. 4 days, cost £18,500)
+Status: OPEN — ACTIVE REMEDIATION
+
+RISK-006  |  Underground utility clash — drainage vs. electrical duct
+Description: As-built records show storm drain running 200 mm above proposed HV duct route (T07)
+Likelihood: High (4/5)
+Impact: Medium (3/5)  |  Risk Score: 12/25
+Owner: Priya Nair
+Mitigation: Route HV duct 0.5 m east of original alignment — design change issued DCI-007
+Status: OPEN — Design change in progress
+
+Summary
+Total Open Risks: 4
+Critical (Score 15+): RISK-005
+Next Review: 12 May 2025
+
+
+
+RISK REGISTER UPDATE

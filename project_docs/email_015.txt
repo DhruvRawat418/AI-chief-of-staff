@@ -1,0 +1,29 @@
+[DOC-015] Supplier Email – Final Snagging Items & Handover Preparation (T20)
+
+
+TO: accounts@apexsteelerectors.co.uk — Apex Steel Erectors, Contracts
+CC: m.webb@greenfieldmfg-project.com; r.sato@greenfieldmfg-project.com
+FROM: m.webb@greenfieldmfg-project.com — Marcus Webb, Civil Engineering Manager
+DATE: 15 July 2025
+SUBJECT: Outstanding Snag Items — Practical Completion Notice — Project GF-2025 (T10 / T11)
+REF: PO-2025-091 / SNAG-LIST-GF-V3
+
+Dear Apex Contracts Team,
+
+I refer to our site inspection of 14 July 2025 and attach herewith the current Snag List Version 3 (SNAG-LIST-GF-V3) for your attention. The following outstanding Category A items relating to your scope (structural steelwork and connections) must be rectified before we can issue the Practical Completion Certificate (PCC) for Task T20:
+
+SNAG-GF-047: Grid line C / 3 node — High-strength bolt (M24, Grade 10.9) showing 12 % torque deficiency per torque wrench verification 14 Jul. Apex to re-torque and re-test. Structural engineer witness required.
+
+SNAG-GF-051: East eaves beam — galvanising damage (approx. 0.08 m², bare metal exposure) at weld repair point. Cold galv spray not acceptable — hot dip repair patch or approved zinc-rich epoxy primer system required per spec Ref: SP-STEEL-003 Clause 6.4.
+
+SNAG-GF-055: Purlin cleat mis-alignment — 3 cleats on north slope, grid 4-5, showing 8 mm lateral offset. Re-drill and re-fix required. Roof sheeting in affected bay not to be finally fixed until this is resolved.
+
+These three items are the final blockers to Practical Completion. Our target PCC date is 28 July 2025. To meet this date, all rectification works must be complete and re-inspected by 24 July at the latest, allowing 4 days for T20 (Final Inspection, Punch-List & Handover) activities.
+
+Please confirm your programme to address SNAG-GF-047, 051, and 055 by return of email no later than 17 July. Failure to provide a satisfactory rectification programme by that date will be treated as a default under Clause 19.1 of your sub-contract and retention monies will be withheld accordingly.
+
+We would like to acknowledge the overall quality of Apex's steelwork on this project — the erection of 420 tonnes of structural steel to plumb and level has been professionally executed and has kept us on programme through Tasks T10 and T11. We look forward to closing out these final items swiftly.
+
+Yours sincerely,
+Marcus Webb | Civil Engineering Manager
+Greenfield Manufacturing Facility Project | m.webb@greenfieldmfg-project.com | +44 7823 441122

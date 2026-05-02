@@ -1,0 +1,29 @@
+[DOC-003] Weekly Site Meeting – Week 9 (Earthworks & Foundations)
+
+
+Date: Monday, 28 April 2025  |  09:00–11:00
+Location: Site Office – Greenfield Manufacturing Facility
+Chair: Marcus Webb, Civil Engineering Manager
+Attendees: Marcus Webb (PM), Dana Ortiz (Civil), Ray Sato (Structural), Priya Nair (MEP), Site Foreman J. Guzman
+
+1. Progress Summary
+T05 – Site Clearing & Grubbing: COMPLETE as of 22 April. All vegetation removed; 3 buried service conduits (legacy) located and capped. As-built sketch issued.
+T06 – Bulk Earthworks & Grading: 70 % complete. Cut-and-fill volumes tracking within 5 % of design estimate. Compaction testing at grid B-B passed; grid C-C tests pending.
+T07 – Underground Utilities Installation: Not yet started. Waiting on T06 completion (expected 02 May).
+T08 – Foundation Excavation & Forming: CRITICAL — T08 is delayed due to concrete curing issues on the blinding layer poured 25 April. Ambient temperature dropped to 4°C overnight, and curing blankets were removed prematurely. The structural engineer (Ray Sato) has ordered 72-hour re-test of core samples before forming can continue. Current delay: 3 working days.
+
+2. Risks & Issues
+RISK-007 (Cold weather concrete curing) escalated from MEDIUM to HIGH. See Risk Register update RR-004.
+T09 (Concrete Foundation Pouring) start date pushed from 05 May to 08 May minimum.
+
+3. Actions
+Ray Sato: Witness core sample tests 01 May; issue structural go/no-go. OWNER: R. Sato | DUE: 01 May
+Dana Ortiz: Complete T06 grid C-C compaction tests. OWNER: D. Ortiz | DUE: 30 Apr
+J. Guzman: Ensure curing blankets remain on all pours until signed-off. OWNER: J. Guzman | DUE: Ongoing
+
+4. Next Meeting
+Monday 05 May 2025, 09:00, Site Office.
+
+
+
+WEEKLY MEETING MINUTES

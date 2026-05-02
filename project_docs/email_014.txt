@@ -1,0 +1,31 @@
+[DOC-014] Supplier Email – MEP Cable Delivery (T13)
+
+
+TO: logistics@voltexelec.co.uk — Voltex Electrical Supply Co., Logistics
+FROM: p.nair@greenfieldmfg-project.com — Priya Nair, MEP Lead
+CC: m.webb@greenfieldmfg-project.com — Marcus Webb
+DATE: 30 June 2025
+SUBJECT: Cable Drum Delivery Rescheduling — PO-2025-113 — Project GF-2025
+REF: PO-2025-113
+
+Dear Voltex Logistics,
+
+I am writing in reference to the delivery of one (1) cable drum — 480 m of 4C-120 mm² XLPE armoured cable (BS 5467), Voltex product code VC-4C120-XLPE — ordered under PO-2025-113.
+
+Your customer services representative, Ms. T. Brennan, called this morning to advise that the delivery originally scheduled for 03 July cannot proceed due to an industrial action affecting your primary logistics contractor. You have proposed an alternative delivery date of 07 July 2025. While disappointing, we can accept this rescheduling provided the following conditions are met:
+Delivery confirmed to site (Greenfield Facility, Ashby Industrial Estate, Gate 2) by 09:00 on Monday 07 July.
+Drum to arrive on a flatbed vehicle with mechanical offload capability (telehandler on site available from 08:00).
+Cable must be supplied with Factory Acceptance Test (FAT) certificates, BASEC certification, and the drum ID tag matching our PO reference.
+No substitution of specification — any change from the approved Voltex VC-4C120-XLPE product requires re-approval by our consulting engineer.
+
+Please note that this cable is required to complete the HV cable pulling operation under Task T13 (Electrical Rough-In). Our cable pulling crew is already mobilised and any delay beyond 07 July will have a direct impact on T17 (Electrical Fit-Out & Fixtures) and ultimately the T20 handover date of 28 July.
+
+Kindly send written delivery confirmation (including vehicle details and estimated time of arrival) by 04 July.
+
+Best regards,
+Priya Nair | MEP Lead
+Greenfield Manufacturing Facility Project | p.nair@greenfieldmfg-project.com | +44 7700 118899
+
+
+
+SUPPLIER EMAIL

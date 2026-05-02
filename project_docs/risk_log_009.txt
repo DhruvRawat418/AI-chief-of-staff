@@ -1,0 +1,39 @@
+[DOC-009] Risk Register Update – RR-004 (Week 14, 02 June 2025)
+
+
+Project: Greenfield Manufacturing Facility
+Compiled by: Marcus Webb, Civil Engineering Manager
+Status as of: 02 June 2025
+
+Risk Status Changes
+RISK-005  |  Subsoil contamination — CLOSED
+Enviroserv Ltd completed removal of 112 tonnes of hydrocarbon-contaminated soil on 28 May. Validation samples passed EA threshold criteria. Waste Consignment Note WCN-2025-441 filed. Final cost: £19,200 (within contingency).
+
+RISK-007  |  Cold weather concrete curing (previously recorded Week 9) — ESCALATED then CLOSED
+Core samples from blinding layer (poured 25 April at 4°C ambient) tested 01 May. Results: 32.4 MPa at 7 days — marginally below 35 MPa design target. Structural engineer issued conditional acceptance: proceed with forming but increase 28-day sample set. 28-day cubes (tested 23 May) achieved 39.1 MPa. Risk closed with no structural impact.
+
+New Risks This Week
+RISK-008  |  Steel supplier delivery — XYZ Steel Solutions Ltd
+Description: 14 primary roof beams delayed 3 working days. PO-2025-087 delivery revised to 29 May (actual delivery 28 May — 1 day early recovery)
+Likelihood: Realised  |  Impact: Medium (3/5)
+Risk Score: 9/25 — absorbed within float
+Owner: Marcus Webb
+Mitigation: Expedited crane pre-positioning; erection crew on standby. Delay absorbed. No critical path impact.
+Status: CLOSED
+
+RISK-009  |  MEP coordination — ceiling void conflict (T13 / T14)
+Description: Electrical cable tray and HVAC duct share 450 mm ceiling void on grid line 3; insufficient clearance per BS EN 60364
+Likelihood: High (4/5)
+Impact: Medium (3/5)  |  Risk Score: 12/25
+Owner: Priya Nair
+Mitigation: Ceiling void increased 100 mm by lowering steel beam soffit — structural check by R. Sato in progress
+Status: OPEN
+
+Summary
+Total Open Risks: 3
+Critical (Score 15+): None currently
+Next Review: 09 June 2025
+
+
+
+RISK REGISTER UPDATE

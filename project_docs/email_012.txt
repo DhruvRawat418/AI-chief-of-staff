@@ -1,0 +1,31 @@
+[DOC-012] Supplier Email – Concrete Curing Delay Notification (T09 / T08)
+
+
+TO: operations@readymixpro.co.uk — ReadymixPro Ltd, Operations Director
+FROM: m.webb@greenfieldmfg-project.com — Marcus Webb, Civil Engineering Manager
+DATE: 26 April 2025
+SUBJECT: FORMAL NOTICE — Concrete Curing Non-Conformance & Programme Impact – Project GF-2025
+REF: PO-2025-064 / NCR-GF-009
+
+Dear Sir / Madam,
+
+I write to formally notify you of a non-conformance event associated with concrete delivered under PO-2025-064 and to record its programme impact.
+
+On the evening of 25 April 2025, ambient temperature on site fell to approximately 4°C. Site monitoring confirmed that the blinding layer concrete (approx. 22 m³, delivered under batch reference BT-20250425-04) was exposed to these temperatures after curing blankets were removed by the placing crew contrary to Method Statement MS-Conc-003. While your delivery and mix performance were in accordance with the approved MDS-GF-003 Rev 2, the resulting thermal differential has created uncertainty around early-age strength gain.
+
+Our structural engineer has mandated that core samples be extracted and tested before forming operations recommence. This has introduced a minimum 3-working-day delay to Task T08 (Foundation Excavation & Forming) and a consequential delay to T09 (Concrete Foundation Pouring), now starting 08 May at the earliest.
+
+We are not attributing this non-conformance to ReadymixPro; however, we require the following from you by return:
+Confirmation of cure temperature sensitivity thresholds for MDS-GF-003 Rev 2 (for our records and NCR file).
+Availability of technical representative to witness core extraction on 01 May if required.
+Revised pour schedule availability for the week of 05 May, given the shift in our programme.
+
+A formal Non-Conformance Report (NCR-GF-009) has been raised internally and will be closed once core test results are received. Please acknowledge receipt of this notice within 24 hours.
+
+Yours faithfully,
+Marcus Webb | Civil Engineering Manager
+Greenfield Manufacturing Facility Project | m.webb@greenfieldmfg-project.com | +44 7823 441122
+
+
+
+SUPPLIER EMAIL
