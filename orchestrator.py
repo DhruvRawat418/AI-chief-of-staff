@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify, request
 
 from graph_engine import InvalidReport, load_project_graph, simulate_delay
-from rag_pipeline import documents, lexical_search, vector_search
+from rag_pipeline import documents, lexical_search, hybrid_search
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
@@ -48,7 +48,7 @@ def analyze(task_id, delay_days, mode="offline"):
     task = GRAPH.nodes[task_id]["name"]
     query = f"{task_id} {task}"
     docs = documents()
-    search = vector_search if mode == "live" else lexical_search
+    search = hybrid_search if mode == "live" else lexical_search
     sources = search(docs, query)
     direct = [r["task_id"] for r in impacts if r["hops_away"] == 1]
     report = dict(task_id=task_id, task=task, delay_days=delay_days, mode=mode,

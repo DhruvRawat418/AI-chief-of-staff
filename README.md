@@ -1,207 +1,116 @@
-# 🚀 AI Chief of Staff: Enterprise Risk & Dependency Orchestrator
+# AI Chief of Staff
 
-## Executive Summary
+**If structural steel arrives five days late, which crews should the project manager call first?**
 
-The **AI Chief of Staff** is an event-driven, multi-modal microservice designed to analyze construction project schedules, predict downstream risks from task delays, and synthesize actionable executive warnings.
+This construction scheduling prototype follows task dependencies, retrieves related project records and returns a brief through a command line, Flask webhook or Model Context Protocol (MCP) tool. The included Greenfield schedule has 20 tasks, 29 dependencies and 15 supporting documents.
 
-Originally scoped to utilize a Graph Neural Network (GNN), an architectural review determined that standard construction critical paths (e.g., 20-node schedules) lack the data volume required for neural network training without severe overfitting. Consequently, the math layer was strategically pivoted to a **Depth-Weighted Heuristic Propagation Model** using `NetworkX`. This achieves highly accurate path-dependency risk analysis with zero compute overhead, allowing the system to run lean enough to be orchestrated in the cloud.
+## A delay on T10
 
----
+The steel erection task has four direct successors. A project manager can check roofing, cladding, electrical and HVAC plans first, then review five more tasks further downstream.
 
-## System Architecture
+| Distance from T10 | Tasks exposed | Score for five days |
+|---|---|---:|
+| 1 step | T11 roofing, T12 cladding, T13 electrical, T14 HVAC | 0.50 |
+| 2 steps | T16 partitions, T17 electrical fit-out, T18 commissioning, T19 paving | 0.25 |
+| 3 steps | T20 inspection and handover | 0.17 |
 
-This project utilizes a decoupled, hybrid cloud/local microservice architecture:
+Compare the [supplier email](project_docs/email_013.txt) with the [site meeting notes](project_docs/meeting_004.txt). These documents provide historical context. The five-day scenario is a user input.
 
-| Layer | Component | Description |
-|---|---|---|
-| **User Interface** | Claude Desktop App (Local) | Integrated via the Model Context Protocol (MCP) |
-| **Orchestration** | n8n on Railway (Cloud) | Horizontally scaled template — Primary, Worker, Redis, Postgres |
-| **Network Tunneling** | `ngrok` | Bypasses internal OS port conflicts (e.g., macOS AirPlay on port 5000) by routing traffic to port 5001 |
-| **Compute & Memory** | Python Flask Server (Local) | Houses the `NetworkX` graph math engine and a `ChromaDB` local vector database for RAG context injection |
-| **Synthesis Engine** | OpenAI API | Final natural language generation |
+## Try it locally
 
-### Pipeline Flow
-
-```
-Claude Desktop (MCP)
-        │
-        ▼
-  n8n Webhook (Railway)
-        │
-        ▼
-   ngrok Tunnel
-        │
-        ▼
-Flask Server (Port 5001)
-   ┌────┴────┐
-NetworkX   ChromaDB
-(Math)    (Memory/RAG)
-   └────┬────┘
-        │
-        ▼
-   OpenAI API
-  (Synthesis)
-        │
-        ▼
-  Executive Warning
-  → n8n → Claude Chat
-```
-
----
-
-## 🛠 Prerequisites
-
-- Python 3.10+
-- `ngrok` account and CLI installed
-- Claude Desktop App
-- A free [Railway.app](https://railway.app) account
-
----
-
-## ⚙️ Deployment & Setup Guide
-
-### 1. Local Compute Engine (Flask + Math + Memory)
-
-Clone the repository and set up your virtual environment:
+Use Python 3.12 or 3.14. The default demo needs no keys, model downloads or running services after installation.
 
 ```bash
-git clone <your-repo-url>
-cd final_project
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+git clone https://github.com/DhruvRawat418/AI-chief-of-staff.git
+cd AI-chief-of-staff
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python orchestrator.py --demo T10 --days 5
 ```
 
-> **Security Note:** Ensure your OpenAI API key is securely configured via environment variables and is **never** hardcoded into the repository.
+The JSON includes all nine affected tasks, their teams, hop counts, scores and retrieved filenames. Try T20 to see a valid task with no successors. The demo always runs offline, even if live mode is configured for Flask.
 
-Start the compute engine on port 5001:
+## How it works
+
+```mermaid
+flowchart TD
+    A[MCP client] --> B[Python stdio tool]
+    B --> C[Flask delay webhook]
+    C --> D[Validate task and delay]
+    E[Offline CLI] --> D
+    D --> F[NetworkX dependency traversal]
+    F --> G{Retrieval mode}
+    G -->|Offline| H[Keyword search and fixed summary]
+    G -->|Live| I[Task ID + Chroma search and OpenAI draft]
+    H --> J[Report with scores and source filenames]
+    I --> J
+```
+
+- [Graph engine](graph_engine.py) reads whitespace or quoted comma-separated predecessors and rejects unknown references, duplicate IDs and cycles. A single traversal visits each reachable task once at its shortest distance.
+- [Retrieval](rag_pipeline.py) ranks keyword overlap with extra weight on document titles in offline mode. Live mode updates the local Chroma index when documents change or disappear.
+- [Reporting](orchestrator.py) calculates scores before generating text. Each score is `min(1, delay_days / (10 × hops))`, rounded to two decimals. A task reached along multiple paths appears once.
+
+Scores prioritize review. They do not estimate probability, available slack, critical path or the final completion date. The graph uses the supplied dependencies and ignores task duration.
+
+## Webhook and MCP
+
+Run `python orchestrator.py` and use a second terminal to query the local service.
 
 ```bash
-python3 orchestrator.py
+curl -sS http://127.0.0.1:5001/webhook/delay_report \
+  -H 'Content-Type: application/json' \
+  -d '{"task_id":"T10","delay_days":5}'
 ```
 
----
+The endpoint returns HTTP 400 for invalid input and 503 if analysis is unavailable. It binds to localhost and has no authentication. Keep it local.
 
-### 2. Network Tunneling (`ngrok`)
+For an MCP client, replace both paths with absolute paths on your machine. Keep Flask running.
 
-In a separate terminal window, open a secure tunnel to expose port 5001 to the cloud:
+```json
+{
+  "mcpServers": {
+    "chief-of-staff": {
+      "command": "/path/to/AI-chief-of-staff/.venv/bin/python",
+      "args": ["/path/to/AI-chief-of-staff/mcp_chief.py"]
+    }
+  }
+}
+```
+
+Call `analyze_project_risk` with the same two fields. The tool returns the warning and filenames. Use the webhook for the full structured report. To reuse an existing n8n relay, set `CHIEF_WEBHOOK_URL` in the MCP process to a trusted endpoint accepting this payload and returning a JSON `warning` string. The relay receives task IDs and delays.
+
+## Optional live mode
+
+Install `python -m pip install -r requirements-live.txt`. Copy `.env.example` to `.env` if needed. Set `CHIEF_MODE=live` and `OPENAI_API_KEY` locally, then restart Flask. The default model is `gpt-4o-mini`.
+
+Chroma downloads its embedding model on first use and maintains a local `chroma_db/` directory. The live workflow sends the task details, impacts and up to three retrieved documents to OpenAI. Use approved data only. Calls may incur charges. Review generated statements against the cited documents before acting.
+
+## Verification
 
 ```bash
-ngrok http 5001
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python evaluate.py
+# Optional after installing the live dependencies, no OpenAI key needed
+python evaluate.py --vector
+python evaluate.py --hybrid
 ```
 
-Copy the generated **Forwarding URL** (e.g., `https://xyz.ngrok-free.dev`). You will need this in the next step.
+The offline suite covers graph validation, score calculations, document updates, API failures and a real MCP stdio round trip through Flask. Tests use doubles for external inference. The [evaluation script](evaluate.py) checks whether one designated supplier email appears in the first three results for each of five sample tasks.
 
----
+| Search method | Target found in top three |
+|---|---:|
+| Offline keyword search | 5 of 5 |
+| Chroma alone | 2 of 5 |
+| Exact task ID in title, then Chroma | 5 of 5 |
 
-### 3. Cloud Orchestration (n8n on Railway)
+The five queries come from the bundled schedule. Chroma alone missed the steel supplier email even though its title contains T10. Live mode now places titles mentioning the exact task ID first and fills remaining slots with unique semantic results. Keyword search tied it on this small development set. These results measure retrieval only. They do not establish performance on new projects or the accuracy of generated warnings.
 
-1. Deploy the **n8n (w/ workers)** template on Railway.
-2. Build a 2-node workflow:
+The vector comparison used Chroma 1.5.9 with its default local embedding model. The live requirements pin the tokenizer to a compatible version. Embedding models may truncate long documents.
 
-   | Node | Type | Configuration |
-   |---|---|---|
-   | **Node 1** | Webhook | Method: `POST` · Path: `project-risk-analyzer` · Respond: `When Last Node Finishes` |
-   | **Node 2** | HTTP Request | Method: `POST` · URL: your `ngrok` URL + `/webhook/delay_report` · Header: `ngrok-skip-browser-warning: true` · Body: pass through Webhook JSON |
+**Regression caught during review.** The original parser split only on commas, treating space-separated IDs as extra tasks. It found two successors for T10 across all distances. The [regression test](tests/test_analysis.py) now checks all nine and their scores.
 
-3. **Activate** the workflow and copy the **Production URL**.
-
----
-
-### 4. Claude Desktop MCP Integration
-
-1. Update your `claude_desktop_config.json` to point to the `mcp_chief.py` file in this repository.
-2. Inside `mcp_chief.py`, set the target URL to your n8n Production URL:
-
-```python
-url = "https://primary-production-1cf5f.up.railway.app/webhook/project-risk-analyzer"
-```
-
-3. **Restart Claude Desktop** to load the new tool.
-
----
-
-## 🚀 Usage Example
-
-With all services running, open Claude Desktop and enter a natural language prompt:
-
-> *"The steel supplier just informed me that Task T10 is delayed by 5 days. What is the impact?"*
-
-### Expected Pipeline Execution
-
-```
-1. Claude triggers the `analyze_project_risk` MCP tool.
-           │
-2. Payload is sent to the Railway n8n Webhook.
-           │
-3. n8n routes the data down the ngrok tunnel to the local Flask server.
-           │
-4. NetworkX calculates direct and cascading risk scores.
-   (e.g., T11 & T12 = 0.5 risk)
-           │
-5. ChromaDB queries historical project data.
-   (e.g., scaffolding delays, mobilization dates)
-           │
-6. OpenAI synthesizes the math and memory into an Executive Warning.
-           │
-7. The warning flows back up the tunnel → n8n → Claude chat interface.
-```
-
----
-
-## 🧠 How the Risk Model Works
-
-The **Depth-Weighted Heuristic Propagation Model** traverses the project dependency graph using `NetworkX`. When a task delay is reported:
-
-- **Direct dependencies** (depth 1) receive the highest risk score.
-- **Cascading dependencies** (depth 2+) are scored with a decay function based on graph distance.
-- **Critical path tasks** are weighted more heavily based on their position in the schedule.
-
-This approach provides deterministic, explainable risk scores without requiring training data, making it ideal for standard construction schedules with 10–50 nodes.
-
----
-
-## 📁 Project Structure
-
-```
-final_project/
-├── orchestrator.py         # Flask server — entry point for all compute
-├── mcp_chief.py            # MCP tool definition for Claude Desktop
-├── graph_engine.py         # NetworkX risk propagation logic
-├── memory_store.py         # ChromaDB RAG context layer
-├── requirements.txt        # Python dependencies
-└── README.md
-```
-
----
-
-## 📦 Key Dependencies
-
-```txt
-flask
-networkx
-chromadb
-openai
-```
-
-Install all dependencies with:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## 🔐 Environment Variables
-
-| Variable | Description |
-|---|---|
-| `OPENAI_API_KEY` | Your OpenAI API key for synthesis |
-
-Set via your shell or a `.env` file.
-
----
-
-## 📄 License
+## License
 
 This project is proprietary. All rights reserved.

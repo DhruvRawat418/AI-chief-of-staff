@@ -75,7 +75,7 @@ def test_bad_request(data):
 def test_live_boundary(monkeypatch):
     monkeypatch.setenv("CHIEF_MODE", "live")
     monkeypatch.setenv("OPENAI_API_KEY", "dummy")
-    monkeypatch.setattr(api, "vector_search", lambda *_: ["email_013.txt"])
+    monkeypatch.setattr(api, "hybrid_search", lambda *_: ["email_013.txt"])
     generate = Mock(return_value="Test summary")
     monkeypatch.setattr(api, "generate_warning", generate)
     assert api.run_ai_chief_of_staff("T10", 5) == "Test summary\nRetrieved files: email_013.txt"
@@ -90,3 +90,9 @@ def test_no_key(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="OPENAI_API_KEY"):
         api.analyze("T10", 5, mode="live")
+
+
+def test_hybrid_keeps_task_references_and_deduplicates(monkeypatch):
+    docs = {"a": "Supplier T10", "b": "T100", "c": "Steel", "d": "Meeting T10"}
+    monkeypatch.setattr(rag, "vector_search", lambda *_: ["c", "a", "b"])
+    assert rag.hybrid_search(docs, "T10 Structural Steel") == ["a", "d", "c"]
