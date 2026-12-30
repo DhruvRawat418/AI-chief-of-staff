@@ -1,71 +1,48 @@
-import os
-import chromadb
-from chromadb.utils import embedding_functions
-import sys
+"""Retrieve local evidence with lexical search or Chroma embeddings."""
+import re
+from pathlib import Path
+from threading import Lock
 
-def build_knowledge_base():
-    print("Initializing Local Vector Database...")
-    chroma_client = chromadb.PersistentClient(path="./chroma_db")
-    
-    # We use Chroma's default local embedding function (no API keys needed!)
-    default_ef = embedding_functions.DefaultEmbeddingFunction()
-    
-    collection = chroma_client.get_or_create_collection(
-        name="project_memory", 
-        embedding_function=default_ef
-    )
-    
-    if collection.count() > 0:
-        print(f"Database already contains {collection.count()} chunks. Ready to search!")
-        return collection
+DOCS = Path(__file__).resolve().parent / "project_docs"
+_lock = Lock()
 
-    docs_dir = 'project_docs'
-    if not os.path.exists(docs_dir):
-        print(f"Error: {docs_dir} folder not found.")
-        return None
 
-    print(f"Reading documents from {docs_dir}...")
-    
-    for filename in os.listdir(docs_dir):
-        if filename.endswith(".txt"):
-            filepath = os.path.join(docs_dir, filename)
-            with open(filepath, 'r', encoding='utf-8') as f:
-                content = f.read().strip()
-                
-            if not content:
-                continue
-                
-            print(f"Embedding {filename} locally...")
-            collection.add(
-                documents=[content],
-                metadatas=[{"filename": filename}],
-                ids=[filename] 
-            )
-            
-    print("✅ Local knowledge base built successfully!")
-    return collection
+def documents(folder=DOCS):
+    return {p.name: text for p in sorted(folder.glob("*.txt"))
+            if (text := p.read_text(encoding="utf-8").strip())}
 
-def ask_project_history(collection, query_text):
-    print(f"\n🔍 Searching history for: '{query_text}'")
-    
-    results = collection.query(
-        query_texts=[query_text],
-        n_results=3 
-    )
-    
-    return results['documents'][0]
 
-if __name__ == "__main__":
-    db = build_knowledge_base()
-    
-    if db:
-        if len(sys.argv) > 1:
-            test_question = sys.argv[1]
-        else:
-            test_question = "What is the status of the steel supplier?"
-            
-        answers = ask_project_history(db, test_question)
-        
-        # We output a combined string of the top 3 documents for the LLM to read
-        combined_context = "\n\n--- DOCUMENT ---\n\n".join(answers)
-        print(combined_context)
+def keywords(text):
+    return {word for word in re.findall(r"[a-z0-9]+", text.lower()) if len(word) >= 3}
+
+
+def lexical_search(docs, query):
+    terms = keywords(query)
+    scores = {}
+    for name, text in docs.items():
+        title = keywords(text.splitlines()[0])
+        scores[name] = 3 * len(title & terms) + len(keywords(text) & terms)
+    return sorted((key for key in scores if scores[key]), key=lambda key: (-scores[key], key))[:3]
+
+
+def sync_index(collection, docs):
+    previous = collection.get(include=["documents"])
+    old = dict(zip(previous["ids"], previous["documents"]))
+    removed = sorted(old.keys() - docs.keys())
+    if removed:
+        collection.delete(ids=removed)
+    changed = [name for name in docs if docs[name] != old.get(name)]
+    if changed:
+        collection.upsert(ids=changed, documents=[docs[name] for name in changed])
+
+
+def vector_search(docs, query):
+    import chromadb
+
+    with _lock:
+        client = chromadb.PersistentClient(path=str(DOCS.parent / "chroma_db"))
+        collection = client.get_or_create_collection(name="project_memory")
+        sync_index(collection, docs)
+        if not docs:
+            return []
+        return collection.query(query_texts=[query], n_results=min(3, len(docs)))["ids"][0]

@@ -1,51 +1,55 @@
-import pandas as pd
+"""Validate a task DAG and rank exposure by shortest downstream distance."""
+import csv
+import re
+
 import networkx as nx
 
+
 def load_project_graph(csv_path):
-    # 1. Read the synthetic data
-    df = pd.read_csv(csv_path)
-    G = nx.DiGraph()
-    
-    # 2. Build the nodes (tasks)
-    for index, row in df.iterrows():
-        task_id = str(row['task_id']).strip()
-        G.add_node(task_id, 
-                   name=row['task_name'], 
-                   team=row['assigned_team'])
-        
-        # 3. Build the edges (dependencies)
-        depends_on = str(row['depends_on'])
-        if depends_on != 'nan' and depends_on.strip() != '':
-            dependencies = depends_on.split(',')
-            for dep in dependencies:
-                dep = dep.strip()
-                if dep:
-                    G.add_edge(dep, task_id)
-    return G
+    graph = nx.DiGraph()
+    edges = []
+    with open(csv_path, encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if None in row or any(not (row.get(k) or "").strip()
+                                  for k in ("task_id", "task_name", "assigned_team")):
+                raise ValueError("Malformed task row")
+            task = row["task_id"].strip()
+            if task in graph:
+                raise ValueError(f"Duplicate task: {task}")
+            graph.add_node(task, name=row["task_name"].strip(), team=row["assigned_team"].strip())
+            for parent in re.split(r"[,\s]+", (row["depends_on"] or "").strip()):
+                if parent:
+                    edges.append((parent, task))
 
-def simulate_delay(G, delayed_task, days):
-    impacted = []
-    
-    # Safety check
-    if not G.has_node(delayed_task):
-        return impacted
+    if not graph:
+        raise ValueError("Empty schedule")
+    unknown = {parent for parent, _ in edges} - set(graph)
+    if unknown:
+        raise ValueError(f"Unknown dependencies: {sorted(unknown)}")
+    graph.add_edges_from(edges)
+    if not nx.is_directed_acyclic_graph(graph):
+        raise ValueError("Cyclic dependencies")
+    return graph
 
-    # 1. Get all tasks that come AFTER the delayed task
-    downstream = list(nx.descendants(G, delayed_task))
-    
-    for task in downstream:
-        # 2. Calculate "Distance" (how many hops away)
-        path_length = nx.shortest_path_length(G, delayed_task, task)
-        
-        # 3. Smart Risk Score: Decays over distance
-        raw_score = (days / 10.0) / path_length
-        risk_score = round(min(raw_score, 1.0), 2)
-        
-        impacted.append({
+
+class InvalidReport(ValueError):
+    """A safe validation message for the client."""
+
+
+def simulate_delay(graph, delayed_task, days):
+    if not isinstance(delayed_task, str) or delayed_task not in graph:
+        raise InvalidReport("Unknown task_id")
+    if type(days) is not int or days < 1:
+        raise InvalidReport("delay_days must be a positive integer")
+
+    distances = nx.single_source_shortest_path_length(graph, delayed_task)
+    return [
+        {
             "task_id": task,
-            "task_name": G.nodes[task]['name'],
-            "new_risk_score": risk_score,
-            "team_affected": G.nodes[task]['team'],
-            "hops_away": path_length # Proves depth tracking!
-        })
-    return impacted
+            "task_name": graph.nodes[task]["name"],
+            "new_risk_score": round(min(days, 10 * hops) / (10 * hops), 2),
+            "team_affected": graph.nodes[task]["team"],
+            "hops_away": hops,
+        }
+        for hops, task in sorted((d, t) for t, d in distances.items() if d)
+    ]
