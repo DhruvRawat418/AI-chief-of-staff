@@ -73,6 +73,7 @@ def test_bad_request(data):
 
 
 def test_live_boundary(monkeypatch):
+    monkeypatch.setenv("CHIEF_PROVIDER", "openai")
     monkeypatch.setenv("CHIEF_MODE", "live")
     monkeypatch.setenv("OPENAI_API_KEY", "dummy")
     monkeypatch.setattr(api, "hybrid_search", lambda *_: ["email_013.txt"])
@@ -87,6 +88,7 @@ def test_live_boundary(monkeypatch):
 
 
 def test_no_key(monkeypatch):
+    monkeypatch.setenv("CHIEF_PROVIDER", "openai")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="OPENAI_API_KEY"):
         api.analyze("T10", 5, mode="live")

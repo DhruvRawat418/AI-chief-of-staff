@@ -51,6 +51,8 @@ def vector_search(docs, query):
 def hybrid_search(docs, query):
     """Keep exact title references ahead of semantic matches for task queries."""
     task = query.split()[0] if query.split() else ""
-    matches = [name for name in docs if task.lower() in keywords(docs[name].splitlines()[0])]
+    matches = []
+    if re.fullmatch(r"T[0-9]+", task, re.I):
+        matches = [name for name in docs if task.lower() in keywords(docs[name].splitlines()[0])]
     semantic = vector_search(docs, query)
     return list(dict.fromkeys(matches + semantic))[:3]
