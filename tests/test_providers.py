@@ -115,3 +115,13 @@ def test_claude_webhook_rejects_bad_citation(monkeypatch):
     assert "On hold pending T10" in response.json["warning"]
     call.return_value.stop_reason = "max_tokens"
     assert client.post("/webhook/delay_report", json=payload).status_code == 503
+
+
+@pytest.mark.parametrize("opening", ["```json", "```", "```JSON"])
+def test_fenced_response(opening):
+    raw = opening + "\n" + json.dumps([ROW]) + "\n```"
+    assert brief.render(raw, EVIDENCE) == brief.render(json.dumps([ROW]), EVIDENCE)
+    with pytest.raises(ValueError):
+        brief.render(raw, {"meeting.txt": "Unrelated source text."})
+    with pytest.raises(ValueError):
+        brief.render(raw + "\nExtra commentary", EVIDENCE)

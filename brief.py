@@ -22,6 +22,10 @@ class Finding(BaseModel):
 
 
 def render(raw, evidence):
+    # Accept a single fenced JSON response, never scrape JSON out of prose.
+    lines = raw.strip().splitlines()
+    if len(lines) >= 3 and lines[0].lower() in ("```json", "```") and lines[-1] == "```":
+        raw = "\n".join(lines[1:-1])
     rows = json.loads(raw)
     if not isinstance(rows, list) or len(rows) > 3:
         raise ValueError("Invalid briefing format")
